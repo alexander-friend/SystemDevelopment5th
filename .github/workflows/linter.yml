@@ -1,0 +1,30 @@
+name: Linter Check
+
+on: 
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+    lint-and-format:
+        runs-on: ubuntu-latest
+        permissions:
+          contents: read
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Set up Python                                                                    
+              uses: actions/setup-python@v5                                                          
+              with:
+                python-version: "3.11"
+            
+            - name: Install dependencies
+              run: pip install ruff==0.4.4
+            
+            - name: Run linter check
+              run : ruff check .
+
+            - name: Run formatter check
+              run: ruff format --check .
