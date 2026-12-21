@@ -3,12 +3,15 @@ Test suite for the Calculator class.
 """
 
 import pytest
+
 from calculator.calculator import Calculator, InvalidInputException
+
 
 @pytest.fixture
 def calc():
     """Fixture to create a Calculator instance."""
     return Calculator()
+
 
 class TestAddition:
     """Tests for the add method."""
@@ -104,13 +107,14 @@ class TestAddition:
         # Assert
         assert result == pytest.approx(expected)
 
-    @pytest.mark.parametrize("a,b", [(1000001, 2), (2, 1000001), (-1000001, 2), (2, -1000001)])
+    @pytest.mark.parametrize(
+        "a,b", [(1000001, 2), (2, 1000001), (-1000001, 2), (2, -1000001)]
+    )
     def test_out_of_range_addition(self, calc, a, b):
         """Test adding numbers that exceed the max limit."""
 
         with pytest.raises(InvalidInputException, match="outside the valid range"):
-            getattr(calc, "add")(a, b)
-        
+            calc.add(a, b)
 
 
 class TestSubtraction:
@@ -130,12 +134,14 @@ class TestSubtraction:
         # Assert
         assert result == expected
 
-    @pytest.mark.parametrize("a,b", [(1000001, 2), (2, 1000001), (-1000001, 2), (2, -1000001)])
+    @pytest.mark.parametrize(
+        "a,b", [(1000001, 2), (2, 1000001), (-1000001, 2), (2, -1000001)]
+    )
     def test_out_of_range_subtraction(self, calc, a, b):
         """Test subtracting numbers that exceed the max limit."""
-       
+
         with pytest.raises(InvalidInputException, match="outside the valid range"):
-            getattr(calc, "subtract")(a, b)
+            calc.subtract(a, b)
 
 
 class TestMultiplication:
@@ -155,13 +161,14 @@ class TestMultiplication:
         # Assert
         assert result == expected
 
-    @pytest.mark.parametrize("a,b", [(1000001, 2), (2, 1000001), (-1000001, 2), (2, -1000001)])
+    @pytest.mark.parametrize(
+        "a,b", [(1000001, 2), (2, 1000001), (-1000001, 2), (2, -1000001)]
+    )
     def test_out_of_range_multiplication(self, calc, a, b):
         """Test multiplying numbers that exceed the max limit."""
-       
-        with pytest.raises(InvalidInputException, match="outside the valid range"):
-            getattr(calc, "multiply")(a, b)
 
+        with pytest.raises(InvalidInputException, match="outside the valid range"):
+            calc.multiply(a, b)
 
 
 class TestDivision:
@@ -169,7 +176,7 @@ class TestDivision:
 
     def test_divide_positive_numbers(self, calc):
         """Test dividing positive numbers."""
-        
+
         # Arrange
         a = 10
         b = 2
@@ -181,16 +188,18 @@ class TestDivision:
         # Assert
         assert result == expected
 
-    @pytest.mark.parametrize("a,b", [(1000001, 2), (2, 1000001), (-1000001, 2), (2, -1000001)])
+    @pytest.mark.parametrize(
+        "a,b", [(1000001, 2), (2, 1000001), (-1000001, 2), (2, -1000001)]
+    )
     def test_out_of_range_division(self, calc, a, b):
         """Test dividing numbers that exceed the max limit."""
-       
+
         with pytest.raises(InvalidInputException, match="outside the valid range"):
-            getattr(calc, "divide")(a, b)
+            calc.divide(a, b)
 
     def test_divide_by_zero(self, calc):
         """Test dividing by zero raises ValueError."""
-        
+
         # Arrange
         a = 10
         b = 0
@@ -199,34 +208,35 @@ class TestDivision:
         with pytest.raises(ValueError, match="^Cannot divide by zero$"):
             calc.divide(a, b)
 
+
 class TestInvalidInput:
     """Tests for invalid input handling."""
-    
+
     def test_add_greater_than_max(self, calc):
         """Test adding numbers that exceed the max limit."""
 
-        #Arrange
+        # Arrange
         a = 1000002
         b = 2
 
-        #Act & Assert
+        # Act & Assert
         with pytest.raises(InvalidInputException, match="outside the valid range"):
             calc.add(a, b)
 
     def test_add_less_than_min(self, calc):
         """Test adding numbers that are below the min limit."""
 
-        #Arrange
+        # Arrange
         a = -1000002
         b = -2
 
-        #Act & Assert
+        # Act & Assert
         with pytest.raises(InvalidInputException):
             calc.add(a, b)
 
     def test_at_min_boundary(self, calc):
         """Test adding numbers at the minimum boundary."""
-        
+
         # Arrange
         a = -1000000
         b = 0
@@ -240,7 +250,7 @@ class TestInvalidInput:
 
     def test_at_max_boundary(self, calc):
         """Test adding numbers at the maximum boundary."""
-        
+
         # Arrange
         a = 1000000
         b = 0
@@ -251,5 +261,3 @@ class TestInvalidInput:
 
         # Assert
         assert result == expected
-
-
